@@ -1,0 +1,46 @@
+body {
+    background: rgba(0,0,0,0);
+    font-family: Arial, sans-serif;
+    color: white;
+}
+
+#container {
+    padding: 20px;
+    width: 350px;
+    background: rgba(30, 30, 35, 0.8);
+    border: 2px solid #9146FF;
+    border-radius: 15px;
+}
+
+.title {
+    display: flex;
+    align-items: center;
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.title img {
+    width: 28px;
+    margin-right: 10px;
+}
+
+.song-item {
+    background: rgba(145, 70, 255, 0.2);
+    margin: 5px 0;
+    padding: 8px;
+    border-left: 4px solid #9146FF;
+    border-radius: 8px;
+    font-size: 16px;
+    animation: fadeIn 0.5s;
+}
+
+.user {
+    font-weight: bold;
+    color: #C5A0FF;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(5px); }
+    to { opacity: 1; transform: translateY(0); }
+}

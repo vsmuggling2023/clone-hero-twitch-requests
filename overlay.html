@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Twitch Requests</title>
+    <link rel="stylesheet" href="overlay.css">
+</head>
+<body>
+
+<div id="container">
+    <div class="title">
+        <img src="https://static.twitchcdn.net/assets/favicon-32-e29e246c157142c94346.png">
+        Pedidos de canciones
+    </div>
+
+    <div id="songs"></div>
+</div>
+
+<script>
+// Última versión conocida del JSON
+let lastData = null;
+
+function renderData(data) {
+    const cont = document.getElementById("songs");
+
+    // Si el overlay ya está mostrando esto → NO hacer nada
+    if (JSON.stringify(data) === JSON.stringify(lastData)) {
+        return;
+    }
+
+    lastData = data; // guardar nueva versión
+
+    // Limpiar y reconstruir
+    cont.innerHTML = "";
+    data.forEach(item => {
+        cont.innerHTML += `
+            <div class="song-item">
+                <span class="user">${item.user}</span>: ${item.song}
+            </div>`;
+    });
+}
+
+async function updateQueue() {
+    try {
+        const res = await fetch("queue.json?t=" + Date.now());
+        const data = await res.json();
+        renderData(data);
+    } catch (e) {
+        console.error("Error leyendo queue.json", e);
+    }
+}
+
+setInterval(updateQueue, 1000);
+updateQueue();
+</script>
+
+</body>
+</html>
